@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Financial Advisory Report</title>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #12345a;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        h2 {
+            color: #12345a;
+            margin-top: 0;
+        }
+
+        .risk-profile {
+            text-align: center;
+        }
+
+        .risk-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2563eb;
+            margin: 15px 0;
+        }
+
+        .score {
+            margin: 18px 0;
+        }
+
+        .score-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .progress {
+            height: 13px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #2563eb;
+            border-radius: 10px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .detail {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 7px;
+        }
+
+        .detail span {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .detail strong {
+            font-size: 18px;
+        }
+
+        .status {
+            padding: 14px;
+            border-radius: 7px;
+            background: #eff6ff;
+            color: #1e40af;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* Pie Chart Styling */
+
+        .chart-container {
+            max-width: 520px;
+            height: 380px;
+            margin: 25px auto;
+            position: relative;
+        }
+
+        .chart-heading {
+            text-align: center;
+            color: #12345a;
+            margin-top: 30px;
+        }
+
+        /* Investment Table */
+
+        .allocation-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+
+        .allocation-table th,
+        .allocation-table td {
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        .allocation-table th {
+            background: #f1f5f9;
+        }
+
+        /* Investment Explanation Cards */
+
+        .explanation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .explanation-card {
+            background: #f8fafc;
+            padding: 18px;
+            border-radius: 8px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .explanation-card h4 {
+            color: #12345a;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .explanation-card p {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .explanation-percentage {
+            color: #2563eb;
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        /* Warning Section */
+
+        .warning {
+            background: #fff7ed;
+            color: #9a3412;
+            padding: 15px;
+            border-radius: 7px;
+            line-height: 1.6;
+        }
+
+        /* Note Section */
+
+        .note {
+            margin-top: 18px;
+            padding: 15px;
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+            line-height: 1.6;
+            color: #475569;
+        }
+
+        /* Button */
+
+        .button {
+            display: inline-block;
+            padding: 13px 24px;
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .button:hover {
+            background: #1e40af;
+        }
+
+        /* Footer */
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        /* Mobile Responsive Design */
+
+        @media (max-width: 600px) {
+
+            .details-grid,
+            .explanation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .allocation-table th,
+            .allocation-table td {
+                padding: 9px;
+                font-size: 13px;
+            }
+
+            .chart-container {
+                height: 300px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="header">
+
+        <h1>Your Personalized Financial Advisory Report</h1>
+
+      
+
+    </div>
+
+    <!-- Risk Profile -->
+
+    <div class="card risk-profile">
+
+        <h2>Your Predicted Risk Profile</h2>
+
+        <div class="risk-value">
+            {{ risk_profile }}
+        </div>
+
+      
+
+    </div>
+
+    <!-- Prediction Scores -->
+
+    <div class="card">
+
+        <h2>Risk Profile Prediction Scores</h2>
+
+        {% for profile, score in prediction_scores.items() %}
+
+            <div class="score">
+
+                <div class="score-label">
+
+                    <span>{{ profile }}</span>
+
+                    <span>{{ "%.2f"|format(score) }}%</span>
+
+                </div>
+
+                <div class="progress">
+
+                    <div class="progress-bar"
+                         style="width: {{ score }}%;">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+        
+
+    </div>
+
+    <!-- Financial Information -->
+
+    <div class="card">
+
+        <h2>Your Financial Information</h2>
+
+        <div class="details-grid">
+
+            <div class="detail">
+                <span>Age</span>
+                <strong>{{ customer.age }} years</strong>
+            </div>
+
+            <div class="detail">
+                <span>Monthly Income</span>
+                <strong>₹{{ "%.2f"|format(customer.monthly_income) }}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Monthly Expenses</span>
+                <strong>₹{{ "%.2f"|format(customer.monthly_expenses) }}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Savings Balance</span>
+                <strong>₹{{ "%.2f"|format(customer.savings_balance) }}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Credit Score</span>
+                <strong>{{ customer.credit_score }}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Total Debt</span>
+                <strong>₹{{ "%.2f"|format(customer.total_debt) }}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Monthly EMI</span>
+                <strong>₹{{ "%.2f"|format(customer.monthly_emi) }}</strong>
+            </div>
+
+            <div class="detail">
+                <span>Investment Horizon</span>
+                <strong>{{ customer.investment_horizon_years }} years</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Investment Recommendation -->
+
+    <div class="card">
+
+        <h2>Investment Recommendation</h2>
+
+        <div class="status">
+
+            Status: {{ allocation.status }}
+
+        </div>
+
+        {% if allocation.status == "Allocation Generated" %}
+
+            <!-- Investment Summary -->
+
+            <div class="details-grid">
+
+                <div class="detail">
+
+                    <span>Monthly Remaining Balance</span>
+
+                    <strong>
+                        ₹{{ "%.2f"|format(allocation.monthly_remaining_balance) }}
+                    </strong>
+
+                </div>
+
+                <div class="detail">
+
+                    <span>Proposed Monthly Investment</span>
+
+                    <strong>
+                        ₹{{ "%.2f"|format(allocation.proposed_monthly_investment) }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <!-- Pie Chart -->
+
+            <h3 class="chart-heading">
+
+                Investment Distribution Pie Chart
+
+            </h3>
+
+            <div class="chart-container">
+
+                <canvas id="investmentChart"></canvas>
+
+            </div>
+
+            <!-- Investment Table -->
+
+            <h3>Investment Distribution Details</h3>
+
+            <table class="allocation-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Investment Type</th>
+                        <th>Allocation (%)</th>
+                        <th>Monthly Amount (₹)</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for investment, amount in allocation.allocation_amounts.items() %}
+
+                        <tr>
+
+                            <td>{{ investment }}</td>
+
+                            <td>
+                                {{ allocation.allocation_percentages[investment] }}%
+                            </td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(amount) }}
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <!-- Allocation Note -->
+
+            <div class="note">
+
+                {{ allocation.note }}
+
+            </div>
+
+            <!-- Investment Explanations -->
+
+            <h3 class="chart-heading">
+
+                Why These Investments Are Recommended
+
+            </h3>
+
+            <div class="explanation-grid">
+
+                {% for investment, percentage in allocation.allocation_percentages.items() %}
+
+                    <div class="explanation-card">
+
+                        <h4>{{ investment }}</h4>
+
+                        <div class="explanation-percentage">
+
+                            {{ percentage }}% Allocation
+
+                        </div>
+
+                        {% if investment == "Stocks" %}
+
+                            <p>
+                                Stocks represent ownership in companies.
+                                They offer potential long-term capital growth,
+                                but involve market risk and price fluctuations.
+                            </p>
+
+                        {% elif investment == "Mutual Funds" %}
+
+                            <p>
+                                Mutual funds pool money from multiple investors
+                                and invest across different securities.
+                                They can provide diversification and
+                                professional fund management, depending
+                                on the fund selected.
+                            </p>
+
+                        {% elif investment == "Bonds" %}
+
+                            <p>
+                                Bonds are debt instruments that may provide
+                                periodic interest income and help diversify
+                                a portfolio. They also carry credit and
+                                interest-rate risks.
+                            </p>
+
+                        {% elif investment == "Gold" %}
+
+                            <p>
+                                Gold can provide portfolio diversification
+                                and may help during certain market conditions.
+                                Its price can fluctuate and it does not
+                                guarantee returns.
+                            </p>
+
+                        {% elif investment == "Fixed Deposits" %}
+
+                            <p>
+                                Fixed deposits offer relatively predictable
+                                interest for a chosen tenure and help preserve
+                                capital, subject to the bank and applicable
+                                deposit insurance limits.
+                            </p>
+
+                        {% else %}
+
+                            <p>
+                                This investment category is included in the
+                                illustrative allocation generated by the system.
+                                Research its risks and features before investing.
+                            </p>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% elif allocation.status == "Build Emergency Fund" %}
+
+            <div class="warning">
+
+                <h3>Build Your Emergency Fund</h3>
+
+                <p>
+                    Your savings are currently below the emergency
+                    fund target. Prioritize building sufficient
+                    emergency savings before considering investments.
+                </p>
+
+            </div>
+
+        {% elif allocation.status == "Review Debt" %}
+
+            <div class="warning">
+
+                <h3>Review Your Debt</h3>
+
+                <p>
+                    Your debt level requires attention. Review your
+                    outstanding debt and repayment obligations before
+                    considering new investments.
+                </p>
+
+            </div>
+
+        {% elif allocation.status == "Not Ready" %}
+
+            <div class="warning">
+
+                <h3>Review Your Monthly Cash Flow</h3>
+
+                <p>
+                    Your monthly expenses and EMI exceed your income.
+                    Focus on improving your monthly cash flow before
+                    investing.
+                </p>
+
+            </div>
+
+        {% else %}
+
+            <div class="warning">
+
+                <p>
+                    {{ allocation.note if allocation.note is defined
+                       else "An investment allocation could not be generated." }}
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+    <!-- Generate Another Report Button -->
+
+    <div style="text-align:center; margin-top:25px;">
+
+        <a href="/" class="button">
+
+            Generate Another Financial Report
+
+        </a>
+
+    </div>
+
+    <!-- Disclaimer -->
+
+    <div class="footer">
+
+        
+
+    </div>
+
+</div>
+
+<!-- Dynamic Chart.js Script -->
+
+{% if allocation.status == "Allocation Generated" %}
+
+<script>
+
+    // Get allocation data from Flask
+
+    const allocationPercentages =
+        {{ allocation.allocation_percentages | tojson }};
+
+    const allocationAmounts =
+        {{ allocation.allocation_amounts | tojson }};
+
+    const investmentLabels =
+        Object.keys(allocationPercentages);
+
+    const investmentPercentages =
+        Object.values(allocationPercentages);
+
+    const investmentAmounts =
+        investmentLabels.map(
+            investment => allocationAmounts[investment]
+        );
+
+    // Pie chart colors
+
+    const chartColors = [
+        "#2563eb",
+        "#10b981",
+        "#f59e0b",
+        "#8b5cf6",
+        "#ef4444"
+    ];
+
+    // Get canvas
+
+    const ctx =
+        document.getElementById("investmentChart");
+
+    // Create chart
+
+    new Chart(ctx, {
+
+        type: "pie",
+
+        data: {
+
+            labels: investmentLabels,
+
+            datasets: [{
+
+                data: investmentPercentages,
+
+                backgroundColor: chartColors,
+
+                borderColor: "#ffffff",
+
+                borderWidth: 3,
+
+                hoverOffset: 12
+
+            }]
+
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+
+                legend: {
+
+                    position: "bottom",
+
+                    labels: {
+
+                        padding: 20,
+
+                        usePointStyle: true,
+
+                        font: {
+
+                            size: 13
+
+                        }
+
+                    }
+
+                },
+
+                tooltip: {
+
+                    callbacks: {
+
+                        label: function(context) {
+
+                            const index = context.dataIndex;
+
+                            const percentage =
+                                investmentPercentages[index];
+
+                            const amount =
+                                investmentAmounts[index];
+
+                            return context.label +
+                                ": " + percentage + "% (₹" +
+                                Number(amount).toLocaleString("en-IN", {
+
+                                    minimumFractionDigits: 2,
+
+                                    maximumFractionDigits: 2
+
+                                }) + ")";
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    });
+
+</script>
+
+{% endif %}
+
+</body>
+</html>
+
+
+

@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalized Financial Advisory System</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: #12345a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-bottom: 7px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select {
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 6px;
+            background: #1d4ed8;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1e40af;
+        }
+
+        .error {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 6px;
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .notice {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Financial Advisory System</h1>
+    <p class="subtitle">Enter your financial details to explore an illustrative risk profile and investment allocation.</p>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form action="/predict" method="POST">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" min="18" max="100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="monthly_income">Monthly Income (₹)</label>
+                <input type="number" id="monthly_income" name="monthly_income" min="1" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="monthly_expenses">Monthly Expenses (₹)</label>
+                <input type="number" id="monthly_expenses" name="monthly_expenses" min="0" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="savings_balance">Total Savings (₹)</label>
+                <input type="number" id="savings_balance" name="savings_balance" min="0" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="credit_score">Credit Score</label>
+                <input type="number" id="credit_score" name="credit_score" min="300" max="900" required>
+            </div>
+
+            <div class="form-group">
+                <label for="total_debt">Total Debt (₹)</label>
+                <input type="number" id="total_debt" name="total_debt" min="0" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="monthly_emi">Monthly EMI (₹)</label>
+                <input type="number" id="monthly_emi" name="monthly_emi" min="0" step="0.01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="emergency_fund_months">Emergency Fund (Months)</label>
+                <input type="number" id="emergency_fund_months" name="emergency_fund_months" min="0" step="0.1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="risk_tolerance">Risk Tolerance</label>
+                <select id="risk_tolerance" name="risk_tolerance" required>
+                    <option value="">Select risk tolerance</option>
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="investment_horizon_years">Investment Horizon (Years)</label>
+                <input type="number" id="investment_horizon_years" name="investment_horizon_years" min="1" max="50" required>
+            </div>
+
+            <div class="form-group">
+                <label for="employment_status">Employment Status</label>
+                <select id="employment_status" name="employment_status" required>
+                    <option value="">Select employment status</option>
+                    <option value="Salaried">Salaried</option>
+                    <option value="Self-Employed">Self-Employed</option>
+                    <option value="Unemployed">Unemployed</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit">Generate Financial Report</button>
+    </form>
+
+    <p class="notice">
+        Note: This is an educational prototype using a synthetic training dataset.
+        Its predictions and allocations are illustrative, not validated financial
+        advice. Consider your financial circumstances and consult a qualified
+        financial professional before making investment decisions.
+    </p>
+</div>
+
+</body>
+</html>
